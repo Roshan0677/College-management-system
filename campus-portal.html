@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashgrove Institute — Campus Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213E;
+    --ink-2:#1F2B4D;
+    --ink-3:#28345A;
+    --bg:#F1F3F7;
+    --card:#FFFFFF;
+    --line:#DFE3EC;
+    --line-soft:#EBEEF3;
+    --slate:#5A6478;
+    --slate-2:#8891A3;
+    --gold:#B8860B;
+    --gold-ink:#8A6608;
+    --gold-tint:#FBF1DC;
+    --teal:#1F7A72;
+    --teal-ink:#155C56;
+    --teal-tint:#E1F1EF;
+    --danger:#C0392B;
+    --danger-tint:#FBE7E4;
+    --success:#2E8B57;
+    --success-tint:#E4F3EA;
+    --warning:#B8860B;
+    --warning-tint:#FBF1DC;
+    --info:#1F7A72;
+    --info-tint:#E1F1EF;
+    --accent: var(--gold);
+    --accent-ink: var(--gold-ink);
+    --accent-tint: var(--gold-tint);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(22,33,62,0.06), 0 1px 1px rgba(22,33,62,0.04);
+    --shadow-md: 0 8px 24px rgba(22,33,62,0.10), 0 2px 6px rgba(22,33,62,0.06);
+    --shadow-lg: 0 24px 64px rgba(22,33,62,0.22);
+    --font-display: 'Lora', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  body[data-role="teacher"]{
+    --accent: var(--teal);
+    --accent-ink: var(--teal-ink);
+    --accent-tint: var(--teal-tint);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+  ::selection{background:var(--accent-tint); color:var(--ink);}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; color:var(--ink); font-weight:600;}
+  p{margin:0;}
+  .mono{font-family:var(--font-mono); letter-spacing:0.01em;}
+  .hidden{display:none !important;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  /* ---------- ICONS ---------- */
+  .icon{width:19px;height:19px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ================= LOGIN ================= */
+  #view-login{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  .login-brand{
+    background:
+      radial-gradient(1100px 500px at -10% -10%, #223362 0%, transparent 60%),
+      linear-gradient(160deg, var(--ink) 0%, #0F1830 100%);
+    color:#fff;
+    padding:56px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+  }
+  .login-brand::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image: radial-gradient(ellipse 700px 500px at 30% 20%, black, transparent 70%);
+    pointer-events:none;
+  }
+  .brand-mark{
+    display:flex; align-items:center; gap:12px; position:relative; z-index:1;
+  }
+  .brand-crest{
+    width:44px;height:44px;border-radius:11px;
+    background:linear-gradient(155deg,#C6941F, #8A6608);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:18px; color:#1B1200;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+  .brand-name{font-family:var(--font-display); font-size:19px; font-weight:600; line-height:1.15;}
+  .brand-name small{display:block; font-family:var(--font-body); font-weight:400; font-size:11.5px; letter-spacing:0.09em; text-transform:uppercase; color:#9AA6C4; margin-top:3px;}
+  .login-hero{position:relative; z-index:1; max-width:440px; margin-top:60px;}
+  .login-hero .eyebrow{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#C6941F; font-weight:600; margin-bottom:16px; display:block;
+  }
+  .login-hero h1{color:#fff; font-size:38px; line-height:1.2; font-weight:600;}
+  .login-hero h1 em{color:#C6941F; font-style:normal;}
+  .login-hero p{color:#B7C0DA; font-size:15px; line-height:1.65; margin-top:18px; max-width:400px;}
+  .login-stats{display:flex; gap:34px; position:relative; z-index:1; margin-top:44px;}
+  .login-stats div b{display:block; font-family:var(--font-display); font-size:26px; color:#fff; font-weight:600;}
+  .login-stats div span{font-size:12px; color:#8B96B8;}
+  .login-quote{position:relative; z-index:1; border-top:1px solid rgba(255,255,255,0.12); padding-top:20px; color:#8B96B8; font-size:13px; line-height:1.6;}
+
+  .login-panel{
+    display:flex; align-items:center; justify-content:center; padding:40px 32px;
+    background:var(--card);
+  }
+  .login-card{width:100%; max-width:380px;}
+  .login-card h2{font-size:24px; margin-bottom:6px;}
+  .login-sub{color:var(--slate); font-size:14.5px; margin-bottom:26px;}
+
+  .role-toggle{
+    position:relative; display:grid; grid-template-columns:1fr 1fr;
+    background:#F0F2F6; border-radius:12px; padding:4px; margin-bottom:26px;
+    border:1px solid var(--line);
+  }
+  .role-toggle .slider{
+    position:absolute; top:4px; bottom:4px; left:4px;
+    width:calc(50% - 4px);
+    background:var(--ink);
+    border-radius:9px;
+    transition:transform 0.28s cubic-bezier(.4,0,.2,1), background 0.2s;
+    z-index:0;
+    box-shadow:0 4px 10px rgba(22,33,62,0.25);
+  }
+  body[data-role="teacher"] .role-toggle .slider{transform:translateX(100%);}
+  .role-toggle button{
+    position:relative; z-index:1; border:none; background:transparent; padding:11px 8px;
+    font-size:14px; font-weight:600; color:var(--slate); cursor:pointer; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; gap:7px; transition:color 0.2s;
+  }
+  .role-toggle button[aria-selected="true"]{color:#fff;}
+  .role-toggle button .icon{width:16px;height:16px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;}
+  .field .hint{font-size:11.5px; color:var(--slate-2); font-weight:400; margin-left:6px;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:11px 13px; border:1.5px solid var(--line); border-radius:9px;
+    font-family:inherit; font-size:14.5px; color:var(--ink); background:#fff;
+    transition:border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--accent); box-shadow:0 0 0 3.5px var(--accent-tint); outline:none;
+  }
+  .field-error{border-color:var(--danger) !important;}
+  .error-msg{color:var(--danger); font-size:12.5px; margin-top:6px; display:flex; align-items:center; gap:5px;}
+  .pass-row{display:flex; justify-content:space-between; align-items:baseline;}
+  .pass-row a{font-size:12.5px; color:var(--accent-ink); text-decoration:none; font-weight:600;}
+  .pass-row a:hover{text-decoration:underline;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:none; border-radius:9px; font-weight:600; font-size:14.5px; cursor:pointer;
+    padding:12px 20px; transition:transform 0.12s, box-shadow 0.15s, background 0.15s, filter 0.15s;
+    font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--ink); color:#fff; width:100%;}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-accent{background:var(--accent); color:#fff;}
+  .btn-accent:hover{filter:brightness(1.08); box-shadow:0 6px 16px rgba(0,0,0,0.15);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent-ink);}
+  .btn-text{background:none; padding:6px 4px; color:var(--slate); text-decoration:underline;}
+  .btn-sm{padding:8px 13px; font-size:13px;}
+  .btn-danger-ghost{background:transparent; color:var(--danger); border:1.5px solid #F1CFC9;}
+  .btn-danger-ghost:hover{background:var(--danger-tint);}
+  .btn[disabled]{opacity:0.55; cursor:not-allowed;}
+
+  .demo-box{
+    margin-top:24px; background:#F7F8FA; border:1px dashed var(--line); border-radius:10px; padding:13px 15px;
+  }
+  .demo-box p{font-size:12px; color:var(--slate); line-height:1.7;}
+  .demo-box .mono{color:var(--ink); font-size:12px;}
+  .login-footer{margin-top:22px; text-align:center; font-size:13px; color:var(--slate);}
+
+  /* ================= APP SHELL ================= */
+  #view-app{display:none; min-height:100vh;}
+  #view-app.active{display:flex;}
+  .sidebar{
+    width:250px; flex-shrink:0; background:var(--ink); color:#DCE1EF; display:flex; flex-direction:column;
+    padding:22px 16px; position:sticky; top:0; height:100vh;
+  }
+  .sidebar .brand-mark{margin-bottom:30px; padding:0 6px;}
+  .sidebar .brand-name{color:#fff; font-size:16px;}
+  .sidebar .brand-name small{color:#8996B8;}
+  .nav-group{margin-bottom:6px;}
+  .nav-label{font-size:10.5px; text-transform:uppercase; letter-spacing:0.11em; color:#6A76A0; font-weight:600; padding:14px 12px 8px;}
+  .nav-item{
+    display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:9px; font-size:14px; font-weight:500;
+    color:#B6BFDA; cursor:pointer; margin-bottom:2px; border:none; background:none; width:100%; text-align:left; font-family:inherit;
+    position:relative;
+  }
+  .nav-item .icon{opacity:0.85;}
+  .nav-item:hover{background:rgba(255,255,255,0.06); color:#fff;}
+  .nav-item.active{background:var(--accent); color:#fff;}
+  .nav-item.active .icon{opacity:1;}
+  .nav-item .badge-count{
+    margin-left:auto; background:rgba(255,255,255,0.15); font-size:11px; padding:1px 7px; border-radius:20px; font-weight:600;
+  }
+  .nav-item.active .badge-count{background:rgba(255,255,255,0.25);}
+  .sidebar-foot{margin-top:auto; border-top:1px solid rgba(255,255,255,0.09); padding-top:14px;}
+  .user-chip{display:flex; align-items:center; gap:10px; padding:8px 8px 12px;}
+  .user-avatar{
+    width:36px;height:36px;border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13.5px; font-family:var(--font-display); flex-shrink:0;
+  }
+  .user-chip .name{font-size:13.5px; font-weight:600; color:#fff; line-height:1.3;}
+  .user-chip .role{font-size:11.5px; color:#8996B8;}
+
+  .app-main{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .topbar{
+    background:#fff; border-bottom:1px solid var(--line); padding:16px 30px;
+    display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:5;
+  }
+  .topbar h1{font-size:20px;}
+  .topbar .sub{font-size:12.5px; color:var(--slate-2); margin-top:2px;}
+  .topbar-right{display:flex; align-items:center; gap:14px;}
+  .role-badge{
+    font-size:11.5px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; padding:6px 12px; border-radius:20px;
+    background:var(--accent-tint); color:var(--accent-ink);
+  }
+  .hamburger{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .content{padding:28px 30px 60px; max-width:1180px; width:100%; margin:0 auto;}
+
+  /* Stat cards */
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px;}
+  .stat-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:20px; position:relative; overflow:hidden;
+    box-shadow:var(--shadow-sm);
+  }
+  .stat-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--bar,var(--accent));}
+  .stat-card .num{font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--ink);}
+  .stat-card .lbl{font-size:12.5px; color:var(--slate); margin-top:4px; font-weight:500;}
+
+  .panel{background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); margin-bottom:24px;}
+  .panel-head{padding:18px 22px; border-bottom:1px solid var(--line-soft); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .panel-head h3{font-size:16px;}
+  .panel-body{padding:20px 22px;}
+  .panel-body.no-pad{padding:0;}
+
+  .two-col{display:grid; grid-template-columns:1.4fr 1fr; gap:20px; align-items:start;}
+
+  /* Complaint list */
+  .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:16px 22px; border-bottom:1px solid var(--line-soft);}
+  .search-box{position:relative; flex:1; min-width:180px;}
+  .search-box .icon{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--slate-2); width:16px;height:16px;}
+  .search-box input{width:100%; padding:9px 12px 9px 36px; border:1.5px solid var(--line); border-radius:8px; font-size:13.5px; font-family:inherit;}
+  .search-box input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--accent-tint);}
+  .chip-filter{display:flex; gap:6px; flex-wrap:wrap;}
+  .chip{
+    padding:7px 13px; border-radius:20px; border:1.5px solid var(--line); background:#fff; font-size:12.5px; font-weight:600;
+    color:var(--slate); cursor:pointer; white-space:nowrap;
+  }
+  .chip.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .select-sm{padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; font-size:13px; font-family:inherit; background:#fff; color:var(--ink);}
+
+  .complaint-row{
+    display:grid; grid-template-columns:auto 1fr auto auto auto; gap:16px; align-items:center;
+    padding:16px 22px; border-bottom:1px solid var(--line-soft); cursor:pointer; transition:background 0.12s;
+  }
+  .complaint-row:hover{background:#FAFAFC;}
+  .complaint-row:last-child{border-bottom:none;}
+  .cat-dot{width:9px;height:9px;border-radius:50%; flex-shrink:0;}
+  .complaint-main .subj{font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:3px;}
+  .complaint-main .meta{font-size:12px; color:var(--slate-2); display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .complaint-main .meta .dotsep::before{content:"•"; margin-right:8px; color:var(--line);}
+  .pill{font-size:11px; font-weight:700; letter-spacing:0.03em; padding:5px 10px; border-radius:20px; white-space:nowrap; text-transform:uppercase;}
+  .pill-pending{background:var(--warning-tint); color:var(--gold-ink);}
+  .pill-review{background:var(--info-tint); color:var(--teal-ink);}
+  .pill-resolved{background:var(--success-tint); color:#1F6640;}
+  .pill-rejected{background:var(--danger-tint); color:#9A2E22;}
+  .pill-low{background:#EEF0F4; color:var(--slate);}
+  .pill-medium{background:var(--warning-tint); color:var(--gold-ink);}
+  .pill-high{background:var(--danger-tint); color:#9A2E22;}
+  .row-arrow{color:var(--slate-2);}
+
+  .empty-state{padding:56px 24px; text-align:center; color:var(--slate);}
+  .empty-state .icon{width:38px;height:38px; color:var(--slate-2); margin-bottom:14px;}
+  .empty-state h4{font-size:15px; color:var(--ink); margin-bottom:6px;}
+  .empty-state p{font-size:13px; max-width:320px; margin:0 auto;}
+
+  /* Form */
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .form-grid .span-2{grid-column:1/-1;}
+  .priority-group{display:flex; gap:8px;}
+  .priority-chip{flex:1; text-align:center; padding:10px; border:1.5px solid var(--line); border-radius:9px; cursor:pointer; font-size:13.5px; font-weight:600; color:var(--slate);}
+  .priority-chip input{display:none;}
+  .priority-chip.sel-low.checked{border-color:var(--slate); background:#F0F1F4; color:var(--ink);}
+  .priority-chip.sel-medium.checked{border-color:var(--gold); background:var(--gold-tint); color:var(--gold-ink);}
+  .priority-chip.sel-high.checked{border-color:var(--danger); background:var(--danger-tint); color:var(--danger);}
+
+  .switch-row{display:flex; align-items:flex-start; gap:12px; background:#F7F8FA; border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .switch{position:relative; width:42px; height:24px; flex-shrink:0; margin-top:2px;}
+  .switch input{opacity:0; width:0; height:0;}
+  .switch .track{position:absolute; inset:0; background:#C7CCDA; border-radius:20px; transition:0.2s; cursor:pointer;}
+  .switch .track::before{content:""; position:absolute; width:18px;height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.3);}
+  .switch input:checked + .track{background:var(--accent);}
+  .switch input:checked + .track::before{transform:translateX(18px);}
+  .switch-copy strong{font-size:13.5px; display:block; margin-bottom:2px;}
+  .switch-copy span{font-size:12px; color:var(--slate);}
+
+  .char-count{font-size:11.5px; color:var(--slate-2); text-align:right; margin-top:4px;}
+  .form-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line-soft);}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(15,20,36,0.55); display:none; align-items:center; justify-content:center;
+    z-index:50; padding:24px; backdrop-filter:blur(2px);
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:#fff; border-radius:var(--radius-lg); width:100%; max-width:620px; max-height:88vh; overflow-y:auto;
+    box-shadow:var(--shadow-lg); animation:modalIn 0.2s ease;
+  }
+  @keyframes modalIn{from{opacity:0; transform:translateY(12px) scale(0.98);} to{opacity:1; transform:none;}}
+  .modal-head{padding:22px 24px 16px; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; align-items:flex-start; gap:16px;}
+  .modal-head .id{font-size:11.5px; color:var(--slate-2); margin-bottom:6px;}
+  .modal-close{background:#F0F1F4; border:none; border-radius:50%; width:32px;height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;}
+  .modal-close:hover{background:#E2E5EC;}
+  .modal-body{padding:20px 24px;}
+  .modal-section{margin-bottom:22px;}
+  .modal-section h4{font-size:12px; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate-2); margin-bottom:10px; font-weight:700;}
+  .modal-desc{font-size:14px; line-height:1.7; color:var(--ink);}
+  .meta-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .meta-item{background:#F7F8FA; border-radius:8px; padding:11px 13px;}
+  .meta-item .k{font-size:11px; color:var(--slate-2); margin-bottom:3px;}
+  .meta-item .v{font-size:13.5px; font-weight:600; color:var(--ink);}
+
+  .timeline{list-style:none; margin:0; padding:0;}
+  .timeline li{display:flex; gap:12px; padding-bottom:18px; position:relative;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline li::before{content:""; position:absolute; left:5px; top:16px; bottom:0; width:1.5px; background:var(--line);}
+  .timeline li:last-child::before{display:none;}
+  .t-dot{width:11px;height:11px;border-radius:50%; background:var(--accent); margin-top:3px; flex-shrink:0; box-shadow:0 0 0 3px var(--accent-tint);}
+  .t-dot.done{background:var(--success);}
+  .timeline .t-status{font-size:13.5px; font-weight:600;}
+  .timeline .t-time{font-size:11.5px; color:var(--slate-2); margin-top:1px;}
+
+  .response-item{background:#F7F8FA; border-radius:9px; padding:12px 14px; margin-bottom:10px;}
+  .response-item .r-head{display:flex; justify-content:space-between; font-size:12px; color:var(--slate); margin-bottom:5px; font-weight:600;}
+  .response-item .r-text{font-size:13.5px; color:var(--ink); line-height:1.6;}
+  .manage-row{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; background:var(--accent-tint); padding:14px; border-radius:10px; margin-top:6px;}
+  .manage-row .field{flex:1; min-width:140px; margin:0;}
+  .manage-row textarea{min-height:44px; resize:vertical;}
+
+  /* Profile */
+  .profile-card{display:flex; gap:18px; align-items:center; padding:6px;}
+  .profile-avatar{width:64px;height:64px;border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:24px; font-weight:700;}
+  .profile-name{font-size:19px; font-family:var(--font-display); font-weight:600;}
+  .profile-role{font-size:13px; color:var(--slate); margin-top:2px;}
+  .kv-list{margin-top:18px;}
+  .kv-row{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line-soft); font-size:14px;}
+  .kv-row:last-child{border-bottom:none;}
+  .kv-row .k{color:var(--slate);}
+  .kv-row .v{font-weight:600; color:var(--ink);}
+
+  /* Toasts */
+  #toast-region{position:fixed; bottom:22px; right:22px; z-index:100; display:flex; flex-direction:column; gap:10px; max-width:340px;}
+  .toast{
+    background:var(--ink); color:#fff; padding:13px 16px; border-radius:10px; font-size:13.5px; box-shadow:var(--shadow-lg);
+    display:flex; align-items:center; gap:10px; animation:toastIn 0.25s ease;
+  }
+  .toast .icon{color:#8FE0B0; flex-shrink:0;}
+  .toast.err .icon{color:#F0A79E;}
+  @keyframes toastIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+  @media (max-width:1000px){
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .two-col{grid-template-columns:1fr;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:860px){
+    .login-brand{display:none;}
+    #view-login{grid-template-columns:1fr;}
+  }
+  @media (max-width:800px){
+    .sidebar{position:fixed; left:0; top:0; z-index:40; transform:translateX(-100%); transition:transform 0.25s ease; box-shadow:var(--shadow-lg);}
+    .sidebar.open{transform:translateX(0);}
+    .hamburger{display:flex;}
+    .content{padding:20px 16px 50px;}
+    .topbar{padding:14px 16px;}
+    .complaint-row{grid-template-columns:1fr; row-gap:8px;}
+    .row-arrow{display:none;}
+  }
+  .sidebar-scrim{position:fixed; inset:0; background:rgba(15,20,36,0.4); z-index:35; display:none;}
+  .sidebar-scrim.active{display:block;}
+</style>
+</head>
+<body data-role="student" data-view="login">
+
+<!-- ============ ICON SPRITE ============ -->
+<svg class="sr-only" width="0" height="0">
+<symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></symbol>
+<symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 3v18"/><path d="M5 4.5c3-1.6 5.5-1.6 8.5 0s5.5 1.6 8.5 0v9.5c-3 1.6-5.5 1.6-8.5 0s-5.5-1.6-8.5 0z"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.3-4 4-6 7.5-6s6.2 2 7.5 6"/></symbol>
+<symbol id="ic-logout" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/></symbol>
+<symbol id="ic-inbox" viewBox="0 0 24 24"><path d="M3 12h4.5l1.5 3h6l1.5-3H21"/><path d="M5.2 5.5h13.6L21 12v6a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 18v-6z"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="ic-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/></symbol>
+<symbol id="ic-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5C20 4.7 19.3 4 18.5 4H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+<symbol id="ic-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ LOGIN VIEW ============ -->
+<div id="view-login">
+  <div class="login-brand">
+    <div class="brand-mark">
+      <div class="brand-crest">AI</div>
+      <div class="brand-name">Ashgrove Institute<small>Campus Portal</small></div>
+    </div>
+    <div class="login-hero">
+      <span class="eyebrow">Est. 1968 · Department of Student Affairs</span>
+      <h1>One gate, <em>every</em> corridor.</h1>
+      <p>Sign in to reach your timetable, records, and the complaint desk — the same door for the whole campus, tuned to who's walking through it.</p>
+    </div>
+    <div class="login-stats">
+      <div><b>6,240</b><span>Students enrolled</span></div>
+      <div><b>318</b><span>Faculty on record</span></div>
+      <div><b>94%</b><span>Complaints resolved on time</span></div>
+    </div>
+    <div class="login-quote">"A campus runs well when it's easy to be heard." — Office of the Registrar</div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="login-sub">Choose your portal and sign in to continue.</p>
+
+      <div class="role-toggle" role="tablist" aria-label="Select portal">
+        <div class="slider"></div>
+        <button type="button" role="tab" data-role-btn="student" aria-selected="true">
+          <svg class="icon"><use href="#ic-book"/></svg> Student
+        </button>
+        <button type="button" role="tab" data-role-btn="teacher" aria-selected="false">
+          <svg class="icon"><use href="#ic-user"/></svg> Teacher
+        </button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-id" id="login-id-label">Student ID</label>
+          <input type="text" id="login-id" autocomplete="username" placeholder="e.g. STU2024001">
+          <div class="error-msg hidden" id="err-id"><svg class="icon" style="width:13px;height:13px"><use href="#ic-alert"/></svg><span></span></div>
+        </div>
+        <div class="field">
+          <div class="pass-row">
+            <label for="login-pass">Password</label>
+            <a href="#" id="forgot-link" tabindex="-1">Forgot password?</a>
+          </div>
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="Enter your password">
+          <div class="error-msg hidden" id="err-pass"><svg class="icon" style="width:13px;height:13px"><use href="#ic-alert"/></svg><span></span></div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-submit">Sign in to portal</button>
+      </form>
+
+      <div class="demo-box" id="demo-box">
+        <p><strong>Demo access —</strong> use these sample credentials to explore the portal.<br>
+        ID: <span class="mono" id="demo-id">STU2024001</span> &nbsp;·&nbsp; Password: <span class="mono">student123</span></p>
+      </div>
+
+      <p class="login-footer">Trouble signing in? Contact the <strong>Registrar's Office</strong>, Admin Block, Room 12.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="view-app">
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-mark">
+      <div class="brand-crest">AI</div>
+      <div class="brand-name">Ashgrove<small>Campus Portal</small></div>
+    </div>
+
+    <nav id="nav-container"></nav>
+
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <div class="user-avatar" id="side-avatar">--</div>
+        <div>
+          <div class="name" id="side-name">—</div>
+          <div class="role" id="side-role">—</div>
+        </div>
+      </div>
+      <button class="nav-item" id="logout-btn"><svg class="icon"><use href="#ic-logout"/></svg> Log out</button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu"><svg class="icon" style="width:22px;height:22px"><use href="#ic-menu"/></svg></button>
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <div class="sub" id="page-sub">—</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="role-badge" id="topbar-role-badge">STUDENT</span>
+      </div>
+    </header>
+
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<!-- ============ COMPLAINT DETAIL MODAL ============ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-body-wrap" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+</div>
+
+<div id="toast-region" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     MOCK DATA
+  ============================================================ */
+  var USERS = {
+    student: {
+      id: "STU2024001", password: "student123", role: "student",
+      name: "Aisha Verma", program: "B.Tech · Computer Science", year: "3rd Year",
+      dept: "School of Engineering", roll: "CSE-2024-041", email: "aisha.verma@ashgrove.edu"
+    },
+    teacher: {
+      id: "TCH2024001", password: "teacher123", role: "teacher",
+      name: "Dr. Rohan Mehta", program: "Associate Professor", year: "Faculty Coordinator, Grievance Cell",
+      dept: "School of Engineering", roll: "FAC-1182", email: "rohan.mehta@ashgrove.edu"
+    }
+  };
+
+  var CATS = ["Infrastructure","Hostel","Mess / Canteen","Faculty & Academics","Administration","Harassment / Ragging","Library","Other"];
+  var CAT_COLORS = {
+    "Infrastructure":"#B8860B","Hostel":"#1F7A72","Mess / Canteen":"#8A6608",
+    "Faculty & Academics":"#5A6478","Administration":"#16213E","Harassment / Ragging":"#C0392B",
+    "Library":"#2E8B57","Other":"#8891A3"
+  };
+
+  function iso(daysAgo, h, m){
+    var d = new Date(); d.setDate(d.getDate()-daysAgo); d.setHours(h||9,m||0,0,0); return d.toISOString();
+  }
+
+  var complaints = [
+    {
+      id:"CMP-1042", category:"Hostel", subject:"Persistent water leakage in Room 214, Block C",
+      description:"There has been a steady water leak from the ceiling in Room 214 for the past five days, likely from the bathroom above. It has damaged two textbooks and is creating a slip hazard near the door. Maintenance was informed verbally on Monday but no one has visited yet.",
+      priority:"High", status:"In Review", anonymous:false,
+      filedBy:{id:"STU2024001", name:"Aisha Verma", role:"student"},
+      filedAt: iso(6,10,20),
+      timeline:[{status:"Pending", at:iso(6,10,20)},{status:"In Review", at:iso(4,15,0)}],
+      responses:[{by:"Hostel Warden Office", role:"staff", text:"A plumber has been assigned and is scheduled to inspect Block C tomorrow morning. We'll update this ticket once resolved.", at:iso(4,15,5)}]
+    },
+    {
+      id:"CMP-1039", category:"Mess / Canteen", subject:"Quality of food has declined sharply this month",
+      description:"Meals over the last two weeks have been undercooked or cold on multiple occasions, particularly at dinner. Several students on the third floor have raised the same concern informally.",
+      priority:"Medium", status:"Pending", anonymous:false,
+      filedBy:{id:"STU2024001", name:"Aisha Verma", role:"student"},
+      filedAt: iso(2,19,30),
+      timeline:[{status:"Pending", at:iso(2,19,30)}],
+      responses:[]
+    },
+    {
+      id:"CMP-1031", category:"Infrastructure", subject:"Projector in Lecture Hall 3 not functioning",
+      description:"The projector in LH-3 has been flickering and shutting off mid-lecture for the past week, disrupting classes for three different sections.",
+      priority:"Medium", status:"Resolved", anonymous:false,
+      filedBy:{id:"STU2024001", name:"Aisha Verma", role:"student"},
+      filedAt: iso(14,8,0),
+      timeline:[{status:"Pending", at:iso(14,8,0)},{status:"In Review", at:iso(12,9,0)},{status:"Resolved", at:iso(9,14,0)}],
+      responses:[{by:"Facilities Team", role:"staff", text:"Projector unit replaced on the 8th. Please confirm if the issue persists.", at:iso(9,14,5)}]
+    },
+    {
+      id:"CMP-1050", category:"Faculty & Academics", subject:"Repeated delay in returning graded assignments",
+      description:"Assignments submitted for the Data Structures course have not been returned for over a month, making it difficult to track progress ahead of mid-terms.",
+      priority:"Low", status:"Pending", anonymous:true,
+      filedBy:{id:"STU2024118", name:"Anonymous Student", role:"student"},
+      filedAt: iso(1,11,0),
+      timeline:[{status:"Pending", at:iso(1,11,0)}],
+      responses:[]
+    },
+    {
+      id:"CMP-1028", category:"Administration", subject:"Scholarship disbursement delayed beyond notified date",
+      description:"The merit scholarship for this semester was due on the 1st per the official notice, but has not yet reflected in student accounts as of today.",
+      priority:"High", status:"In Review", anonymous:false,
+      filedBy:{id:"STU2024077", name:"Karan Shah", role:"student"},
+      filedAt: iso(5,9,45),
+      timeline:[{status:"Pending", at:iso(5,9,45)},{status:"In Review", at:iso(3,10,0)}],
+      responses:[{by:"Dr. Rohan Mehta", role:"teacher", text:"Escalated to Accounts. They've confirmed disbursement will complete within 3 working days.", at:iso(3,10,10)}]
+    },
+    {
+      id:"CMP-1055", category:"Infrastructure", subline:"", subject:"Faculty common room AC unit has stopped working",
+      description:"The air conditioning in the second-floor faculty common room has not worked for over two weeks, making it difficult to hold office hours comfortably during afternoon slots.",
+      priority:"Low", status:"Pending", anonymous:false,
+      filedBy:{id:"TCH2024001", name:"Dr. Rohan Mehta", role:"teacher"},
+      filedAt: iso(3,13,0),
+      timeline:[{status:"Pending", at:iso(3,13,0)}],
+      responses:[]
+    },
+    {
+      id:"CMP-1012", category:"Harassment / Ragging", subject:"Concern raised about senior-junior interaction in Block D",
+      description:"A junior student flagged discomfort regarding repeated late-night gatherings organised by seniors in Block D that feel coercive in tone. Raised on behalf of the student with consent.",
+      priority:"High", status:"Resolved", anonymous:true,
+      filedBy:{id:"TCH2024001", name:"Dr. Rohan Mehta", role:"teacher"},
+      filedAt: iso(20,17,0),
+      timeline:[{status:"Pending", at:iso(20,17,0)},{status:"In Review", at:iso(18,9,0)},{status:"Resolved", at:iso(15,16,0)}],
+      responses:[{by:"Anti-Ragging Committee", role:"staff", text:"Matter reviewed with the hostel warden; counselling session held with the group involved. Situation confirmed resolved by the reporting student.", at:iso(15,16,5)}]
+    }
+  ];
+  var complaintSeq = 1056;
+
+  /* ============================================================
+     STATE
+  ============================================================ */
+  var state = { currentUser:null, selectedRole:"student", nav:"overview", complaintFilter:"all", search:"", catFilter:"all", modalId:null };
+
+  var NAV = {
+    student:[
+      {key:"overview", label:"Overview", icon:"ic-grid"},
+      {key:"new", label:"New Complaint", icon:"ic-plus"},
+      {key:"mine", label:"My Complaints", icon:"ic-flag"},
+      {key:"profile", label:"Profile", icon:"ic-user"}
+    ],
+    teacher:[
+      {key:"overview", label:"Overview", icon:"ic-grid"},
+      {key:"inbox", label:"Complaint Inbox", icon:"ic-inbox"},
+      {key:"new", label:"File a Complaint", icon:"ic-plus"},
+      {key:"mine", label:"My Complaints", icon:"ic-flag"},
+      {key:"profile", label:"Profile", icon:"ic-user"}
+    ]
+  };
+
+  /* ============================================================
+     HELPERS
+  ============================================================ */
+  function $(sel, ctx){ return (ctx||document).querySelector(sel); }
+  function $all(sel, ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(sel)); }
+  function esc(str){ var d=document.createElement("div"); d.textContent = str==null?"":str; return d.innerHTML; }
+  function initials(name){ return name.split(" ").map(function(p){return p[0];}).slice(0,2).join("").toUpperCase(); }
+  function fmtDate(isoStr){
+    var d = new Date(isoStr);
+    return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) + " · " + d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  }
+  function fmtRel(isoStr){
+    var diff = Date.now() - new Date(isoStr).getTime();
+    var days = Math.floor(diff/86400000);
+    if(days<=0) return "Today";
+    if(days===1) return "Yesterday";
+    if(days<7) return days+" days ago";
+    return fmtDate(isoStr).split(" · ")[0];
+  }
+  function statusPillClass(s){
+    return {"Pending":"pill-pending","In Review":"pill-review","Resolved":"pill-resolved","Rejected":"pill-rejected"}[s] || "pill-pending";
+  }
+  function priorityPillClass(p){
+    return {"Low":"pill-low","Medium":"pill-medium","High":"pill-high"}[p] || "pill-low";
+  }
+  function toast(msg, isErr){
+    var region = $("#toast-region");
+    var t = document.createElement("div");
+    t.className = "toast" + (isErr?" err":"");
+    t.innerHTML = '<svg class="icon" style="width:16px;height:16px"><use href="#'+(isErr?"ic-alert":"ic-check")+'"/></svg><span></span>';
+    t.querySelector("span").textContent = msg;
+    region.appendChild(t);
+    setTimeout(function(){ t.style.transition="opacity .3s, transform .3s"; t.style.opacity="0"; t.style.transform="translateY(6px)"; setTimeout(function(){ t.remove(); },300); }, 3400);
+  }
+
+  /* ============================================================
+     LOGIN LOGIC
+  ============================================================ */
+  var loginForm = $("#login-form");
+  var demoId = $("#demo-id"), demoPassRow = $("#demo-box p");
+
+  $all("[data-role-btn]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var role = btn.getAttribute("data-role-btn");
+      state.selectedRole = role;
+      document.body.setAttribute("data-role", role);
+      $all("[data-role-btn]").forEach(function(b){ b.setAttribute("aria-selected", b===btn ? "true":"false"); });
+      $("#login-id-label").textContent = role === "student" ? "Student ID" : "Teacher ID";
+      $("#login-id").placeholder = role === "student" ? "e.g. STU2024001" : "e.g. TCH2024001";
+      demoId.textContent = USERS[role].id;
+      demoPassRow.querySelector(".mono:last-child") ? null : null;
+      $("#demo-box").innerHTML = '<p><strong>Demo access —</strong> use these sample credentials to explore the portal.<br>ID: <span class="mono">'+USERS[role].id+'</span> &nbsp;·&nbsp; Password: <span class="mono">'+(role==="student"?"student123":"teacher123")+'</span></p>';
+      clearLoginErrors();
+    });
+  });
+
+  function clearLoginErrors(){
+    ["#err-id","#err-pass"].forEach(function(sel){ $(sel).classList.add("hidden"); });
+    $("#login-id").classList.remove("field-error");
+    $("#login-pass").classList.remove("field-error");
+  }
+
+  loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    clearLoginErrors();
+    var idVal = $("#login-id").value.trim();
+    var passVal = $("#login-pass").value;
+    var expected = USERS[state.selectedRole];
+    var hasError = false;
+
+    if(!idVal){
+      showFieldError("#login-id","#err-id","Enter your "+(state.selectedRole==="student"?"student":"teacher")+" ID."); hasError = true;
+    }
+    if(!passVal){
+      showFieldError("#login-pass","#err-pass","Enter your password."); hasError = true;
+    }
+    if(hasError) return;
+
+    if(idVal.toUpperCase() !== expected.id || passVal !== expected.password){
+      showFieldError("#login-pass","#err-pass","ID or password is incorrect. Check the demo credentials below.");
+      return;
+    }
+
+    state.currentUser = expected;
+    enterApp();
+  });
+
+  function showFieldError(fieldSel, errSel, msg){
+    $(fieldSel).classList.add("field-error");
+    var e = $(errSel); e.classList.remove("hidden"); e.querySelector("span").textContent = msg;
+  }
+
+  $("#forgot-link").addEventListener("click", function(e){
+    e.preventDefault();
+    toast("Password reset instructions have been sent to your registered institute email.");
+  });
+
+  /* ============================================================
+     APP SHELL / NAV
+  ============================================================ */
+  function enterApp(){
+    var u = state.currentUser;
+    document.body.setAttribute("data-role", u.role);
+    document.body.setAttribute("data-view","app");
+    $("#view-login").style.display = "none";
+    $("#view-app").classList.add("active");
+
+    $("#side-avatar").textContent = initials(u.name);
+    $("#side-name").textContent = u.name;
+    $("#side-role").textContent = u.role === "student" ? "Student · "+u.year : u.program;
+    $("#topbar-role-badge").textContent = u.role.toUpperCase()+" PORTAL";
+
+    state.nav = "overview";
+    renderNav();
+    renderView();
+  }
+
+  function renderNav(){
+    var u = state.currentUser;
+    var items = NAV[u.role];
+    var html = '<div class="nav-group"><div class="nav-label">Menu</div>';
+    items.forEach(function(it){
+      var count = "";
+      if(it.key==="mine"){
+        var mine = complaints.filter(function(c){return c.filedBy.id===u.id;}).length;
+        count = '<span class="badge-count">'+mine+'</span>';
+      }
+      if(it.key==="inbox"){
+        var pend = complaints.filter(function(c){return c.status==="Pending";}).length;
+        count = '<span class="badge-count">'+pend+'</span>';
+      }
+      html += '<button class="nav-item'+(state.nav===it.key?' active':'')+'" data-nav="'+it.key+'"><svg class="icon"><use href="#'+it.icon+'"/></svg>'+it.label+count+'</button>';
+    });
+    html += '</div>';
+    $("#nav-container").innerHTML = html;
+    $all("[data-nav]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.nav = btn.getAttribute("data-nav");
+        state.complaintFilter="all"; state.search=""; state.catFilter="all";
+        renderNav(); renderView(); closeSidebarMobile();
+      });
+    });
+  }
+
+  $("#logout-btn").addEventListener("click", function(){
+    state.currentUser = null;
+    document.body.setAttribute("data-view","login");
+    $("#view-app").classList.remove("active");
+    $("#view-login").style.display = "grid";
+    loginForm.reset();
+    toast("You've been signed out.");
+  });
+
+  $("#hamburger-btn").addEventListener("click", function(){
+    $("#sidebar").classList.add("open"); $("#sidebar-scrim").classList.add("active");
+  });
+  $("#sidebar-scrim").addEventListener("click", closeSidebarMobile);
+  function closeSidebarMobile(){ $("#sidebar").classList.remove("open"); $("#sidebar-scrim").classList.remove("active"); }
+
+  /* ============================================================
+     VIEW ROUTER
+  ============================================================ */
+  var TITLES = {
+    overview:["Overview","A quick look at what needs your attention"],
+    new:["Submit a Complaint","Tell us clearly what happened — details help us act faster"],
+    mine:["My Complaints","Everything you've filed and its current status"],
+    inbox:["Complaint Inbox","All complaints raised across campus"],
+    profile:["Profile","Your account details on record"]
+  };
+
+  function renderView(){
+    var u = state.currentUser;
+    $("#page-title").textContent = TITLES[state.nav][0];
+    $("#page-sub").textContent = TITLES[state.nav][1];
+    var c = $("#content");
+    if(state.nav === "overview") c.innerHTML = renderOverview(u);
+    else if(state.nav === "new") c.innerHTML = renderNewComplaintForm(u);
+    else if(state.nav === "mine") c.innerHTML = renderComplaintList(complaints.filter(function(x){return x.filedBy.id===u.id;}), "You haven't filed any complaints", "Anything bothering you about campus life — big or small — takes two minutes to report.");
+    else if(state.nav === "inbox") c.innerHTML = renderComplaintList(complaints.slice(), "Inbox is empty", "New complaints from students and staff will appear here.");
+    else if(state.nav === "profile") c.innerHTML = renderProfile(u);
+    wireViewEvents();
+  }
+
+  /* ---------- OVERVIEW ---------- */
+  function renderOverview(u){
+    var mine = complaints.filter(function(c){return c.filedBy.id===u.id;});
+    var pool = u.role === "teacher" ? complaints : mine;
+    var pending = pool.filter(function(c){return c.status==="Pending";}).length;
+    var review = pool.filter(function(c){return c.status==="In Review";}).length;
+    var resolved = pool.filter(function(c){return c.status==="Resolved";}).length;
+    var total = pool.length;
+
+    var recent = mine.slice().sort(function(a,b){return new Date(b.filedAt)-new Date(a.filedAt);}).slice(0,4);
+
+    var html = '';
+    html += '<div class="stat-grid">';
+    html += statCard(total, u.role==="teacher"?"Total complaints (all)":"Total filed by you", "var(--ink)");
+    html += statCard(pending, "Pending", "var(--gold)");
+    html += statCard(review, "In review", "var(--teal)");
+    html += statCard(resolved, "Resolved", "var(--success)");
+    html += '</div>';
+
+    html += '<div class="two-col">';
+
+    html += '<div class="panel"><div class="panel-head"><h3>'+(u.role==="teacher"?"Recently filed by you":"Your recent complaints")+'</h3><button class="btn btn-text btn-sm" data-goto="mine">View all</button></div><div class="panel-body no-pad">';
+    if(recent.length===0){
+      html += emptyState("ic-flag","Nothing filed yet","Use \u201cNew Complaint\u201d to raise an issue — hostel, mess, academics, or anything else.");
+    } else {
+      recent.forEach(function(c){ html += complaintRow(c); });
+    }
+    html += '</div></div>';
+
+    html += '<div class="panel"><div class="panel-head"><h3>Quick actions</h3></div><div class="panel-body" style="display:flex; flex-direction:column; gap:10px;">';
+    html += '<button class="btn btn-accent" data-goto="new"><svg class="icon" style="width:16px;height:16px"><use href="#ic-plus"/></svg> File a new complaint</button>';
+    html += '<button class="btn btn-ghost" data-goto="mine"><svg class="icon" style="width:16px;height:16px"><use href="#ic-flag"/></svg> Track my complaints</button>';
+    if(u.role==="teacher"){
+      html += '<button class="btn btn-ghost" data-goto="inbox"><svg class="icon" style="width:16px;height:16px"><use href="#ic-inbox"/></svg> Review campus inbox</button>';
+    }
+    html += '<div style="margin-top:6px; padding-top:16px; border-top:1px solid var(--line-soft);">';
+    html += '<p style="font-size:12.5px; color:var(--slate); line-height:1.7;"><strong style="color:var(--ink)">Response window:</strong> High-priority issues are typically reviewed within 24 hours; general complaints within 3–5 working days.</p>';
+    html += '</div>';
+    html += '</div></div>';
+
+    html += '</div>';
+    return html;
+  }
+
+  function statCard(num,label,bar){
+    return '<div class="stat-card" style="--bar:'+bar+'"><div class="num">'+num+'</div><div class="lbl">'+label+'</div></div>';
+  }
+
+  function emptyState(icon,title,body){
+    return '<div class="empty-state"><svg class="icon"><use href="#'+icon+'"/></svg><h4>'+title+'</h4><p>'+body+'</p></div>';
+  }
+
+  /* ---------- COMPLAINT ROW ---------- */
+  function complaintRow(c){
+    var mine = c.filedBy.id === state.currentUser.id;
+    var byLabel = c.anonymous ? "Filed anonymously" : (mine ? "Filed by you" : "Filed by "+c.filedBy.name);
+    return '<div class="complaint-row" data-open="'+c.id+'">'+
+      '<span class="cat-dot" style="background:'+(CAT_COLORS[c.category]||"#999")+'"></span>'+
+      '<div class="complaint-main"><div class="subj">'+esc(c.subject)+'</div>'+
+      '<div class="meta"><span class="mono">'+c.id+'</span><span class="dotsep">'+esc(c.category)+'</span><span class="dotsep">'+byLabel+'</span><span class="dotsep">'+fmtRel(c.filedAt)+'</span></div></div>'+
+      '<span class="pill '+priorityPillClass(c.priority)+'">'+c.priority+'</span>'+
+      '<span class="pill '+statusPillClass(c.status)+'">'+c.status+'</span>'+
+      '<svg class="icon row-arrow" style="width:16px;height:16px"><use href="#ic-arrow-r"/></svg>'+
+    '</div>';
+  }
+
+  /* ---------- COMPLAINT LIST (with filters) ---------- */
+  function renderComplaintList(list, emptyTitle, emptyBody){
+    var filtered = list.filter(function(c){
+      if(state.complaintFilter!=="all" && c.status!==state.complaintFilter) return false;
+      if(state.catFilter!=="all" && c.category!==state.catFilter) return false;
+      if(state.search){
+        var s = state.search.toLowerCase();
+        if(c.subject.toLowerCase().indexOf(s)===-1 && c.id.toLowerCase().indexOf(s)===-1) return false;
+      }
+      return true;
+    }).sort(function(a,b){return new Date(b.filedAt)-new Date(a.filedAt);});
+
+    var statuses = ["all","Pending","In Review","Resolved","Rejected"];
+    var html = '<div class="panel">';
+    html += '<div class="toolbar">';
+    html += '<div class="search-box"><svg class="icon"><use href="#ic-search"/></svg><input type="text" id="search-input" placeholder="Search by subject or ID…" value="'+esc(state.search)+'"></div>';
+    html += '<select class="select-sm" id="cat-filter"><option value="all">All categories</option>';
+    CATS.forEach(function(cat){ html += '<option value="'+cat+'"'+(state.catFilter===cat?' selected':'')+'>'+cat+'</option>'; });
+    html += '</select>';
+    html += '</div>';
+    html += '<div class="toolbar" style="border-top:none; padding-top:0;"><div class="chip-filter">';
+    statuses.forEach(function(s){
+      html += '<button class="chip'+(state.complaintFilter===s?' active':'')+'" data-status-filter="'+s+'">'+(s==="all"?"All":s)+'</button>';
+    });
+    html += '</div></div>';
+
+    html += '<div class="panel-body no-pad">';
+    if(filtered.length===0){
+      html += emptyState("ic-flag", list.length===0 ? emptyTitle : "No matches", list.length===0 ? emptyBody : "Try a different search term or filter.");
+    } else {
+      filtered.forEach(function(c){ html += complaintRow(c); });
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  /* ---------- NEW COMPLAINT FORM ---------- */
+  function renderNewComplaintForm(u){
+    var html = '<div class="panel"><div class="panel-body">';
+    html += '<form id="complaint-form" novalidate>';
+    html += '<div class="form-grid">';
+
+    html += '<div class="field"><label for="c-category">Category</label><select id="c-category">';
+    CATS.forEach(function(cat){ html += '<option value="'+cat+'">'+cat+'</option>'; });
+    html += '</select></div>';
+
+    html += '<div class="field"><label for="c-priority-hidden">Priority <span class="hint">how urgent is this?</span></label>'+
+      '<div class="priority-group" id="priority-group">'+
+        ['Low','Medium','High'].map(function(p){
+          return '<label class="priority-chip sel-'+p.toLowerCase()+(p==='Medium'?' checked':'')+'" data-p="'+p+'"><input type="radio" name="priority" value="'+p+'"'+(p==='Medium'?' checked':'')+'>'+p+'</label>';
+        }).join('')+
+      '</div></div>';
+
+    html += '<div class="field span-2"><label for="c-subject">Subject</label><input type="text" id="c-subject" maxlength="90" placeholder="A short, clear summary — e.g. \u201cNo hot water in Block B for a week\u201d">'+
+      '<div class="error-msg hidden" id="err-subject"><svg class="icon" style="width:13px;height:13px"><use href="#ic-alert"/></svg><span></span></div></div>';
+
+    html += '<div class="field span-2"><label for="c-desc">Description <span class="hint">what happened, where, and since when</span></label>'+
+      '<textarea id="c-desc" rows="5" maxlength="900" placeholder="Describe the issue in detail. Include location, dates, and anyone else affected if relevant."></textarea>'+
+      '<div class="char-count"><span id="char-count">0</span>/900</div>'+
+      '<div class="error-msg hidden" id="err-desc"><svg class="icon" style="width:13px;height:13px"><use href="#ic-alert"/></svg><span></span></div></div>';
+
+    html += '<div class="field span-2"><div class="switch-row"><label class="switch"><input type="checkbox" id="c-anon"><span class="track"></span></label>'+
+      '<div class="switch-copy"><strong>Submit anonymously</strong><span>Your name will be hidden from anyone who reviews this complaint, including in status updates. We still keep an internal record in case follow-up is needed.</span></div></div></div>';
+
+    html += '</div>';
+
+    html += '<div class="form-actions">';
+    html += '<button type="button" class="btn btn-ghost" data-goto="overview">Cancel</button>';
+    html += '<button type="submit" class="btn btn-accent">Submit complaint</button>';
+    html += '</div>';
+    html += '</form></div></div>';
+    return html;
+  }
+
+  /* ---------- PROFILE ---------- */
+  function renderProfile(u){
+    var html = '<div class="panel"><div class="panel-body">';
+    html += '<div class="profile-card"><div class="profile-avatar">'+initials(u.name)+'</div><div><div class="profile-name">'+u.name+'</div><div class="profile-role">'+u.program+'</div></div></div>';
+    html += '<div class="kv-list">';
+    html += kv("ID number", u.id);
+    html += kv("Department", u.dept);
+    html += kv(u.role==="student" ? "Year" : "Assignment", u.year);
+    html += kv(u.role==="student" ? "Roll number" : "Faculty ID", u.roll);
+    html += kv("Institute email", u.email);
+    html += kv("Portal role", u.role.charAt(0).toUpperCase()+u.role.slice(1));
+    html += '</div></div></div>';
+    return html;
+  }
+  function kv(k,v){ return '<div class="kv-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>'; }
+
+  /* ============================================================
+     EVENT WIRING (per-render)
+  ============================================================ */
+  function wireViewEvents(){
+    $all("[data-goto]").forEach(function(el){
+      el.addEventListener("click", function(){ state.nav = el.getAttribute("data-goto"); renderNav(); renderView(); });
+    });
+    $all("[data-open]").forEach(function(el){
+      el.addEventListener("click", function(){ openModal(el.getAttribute("data-open")); });
+    });
+    var searchInput = $("#search-input");
+    if(searchInput){
+      searchInput.addEventListener("input", function(){ state.search = searchInput.value; renderContentOnly(); });
+      searchInput.focus(); searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+    }
+    var catFilter = $("#cat-filter");
+    if(catFilter){ catFilter.addEventListener("change", function(){ state.catFilter = catFilter.value; renderContentOnly(); }); }
+    $all("[data-status-filter]").forEach(function(btn){
+      btn.addEventListener("click", function(){ state.complaintFilter = btn.getAttribute("data-status-filter"); renderContentOnly(); });
+    });
+    $all(".priority-chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        $all(".priority-chip").forEach(function(c){ c.classList.remove("checked"); });
+        chip.classList.add("checked");
+      });
+    });
+    var descEl = $("#c-desc");
+    if(descEl){ descEl.addEventListener("input", function(){ $("#char-count").textContent = descEl.value.length; }); }
+
+    var form = $("#complaint-form");
+    if(form){ form.addEventListener("submit", handleComplaintSubmit); }
+  }
+
+  // Re-render just the content area without losing scroll/nav state (used for filters)
+  function renderContentOnly(){
+    var u = state.currentUser;
+    var c = $("#content");
+    if(state.nav === "mine") c.innerHTML = renderComplaintList(complaints.filter(function(x){return x.filedBy.id===u.id;}), "You haven't filed any complaints", "Anything bothering you about campus life — big or small — takes two minutes to report.");
+    else if(state.nav === "inbox") c.innerHTML = renderComplaintList(complaints.slice(), "Inbox is empty", "New complaints from students and staff will appear here.");
+    wireViewEvents();
+  }
+
+  function handleComplaintSubmit(e){
+    e.preventDefault();
+    $("#err-subject").classList.add("hidden"); $("#c-subject").classList.remove("field-error");
+    $("#err-desc").classList.add("hidden"); $("#c-desc").classList.remove("field-error");
+
+    var subject = $("#c-subject").value.trim();
+    var desc = $("#c-desc").value.trim();
+    var hasError = false;
+    if(subject.length < 6){
+      $("#c-subject").classList.add("field-error");
+      var es = $("#err-subject"); es.classList.remove("hidden"); es.querySelector("span").textContent = "Give a subject with at least a few words.";
+      hasError = true;
+    }
+    if(desc.length < 20){
+      $("#c-desc").classList.add("field-error");
+      var ed = $("#err-desc"); ed.classList.remove("hidden"); ed.querySelector("span").textContent = "Add a bit more detail (at least 20 characters) so this can be reviewed properly.";
+      hasError = true;
+    }
+    if(hasError) return;
+
+    var category = $("#c-category").value;
+    var priority = $all('input[name="priority"]').filter(function(r){return r.checked;})[0].value;
+    var anon = $("#c-anon").checked;
+    var u = state.currentUser;
+
+    complaintSeq += 1;
+    var newC = {
+      id: "CMP-"+complaintSeq, category: category, subject: subject, description: desc,
+      priority: priority, status: "Pending", anonymous: anon,
+      filedBy: anon ? {id:u.id, name:"Anonymous "+(u.role==="student"?"Student":"Staff Member"), role:u.role} : {id:u.id, name:u.name, role:u.role},
+      filedAt: new Date().toISOString(),
+      timeline: [{status:"Pending", at:new Date().toISOString()}],
+      responses: []
+    };
+    complaints.unshift(newC);
+    toast("Complaint "+newC.id+" submitted. You can track it under My Complaints.");
+    state.nav = "mine";
+    renderNav();
+    renderView();
+  }
+
+  /* ============================================================
+     MODAL
+  ============================================================ */
+  function findComplaint(id){ return complaints.filter(function(c){return c.id===id;})[0]; }
+
+  function openModal(id){
+    state.modalId = id;
+    renderModal();
+    $("#modal-overlay").classList.add("active");
+  }
+  function closeModal(){
+    $("#modal-overlay").classList.remove("active");
+    state.modalId = null;
+  }
+  $("#modal-overlay").addEventListener("click", function(e){ if(e.target === $("#modal-overlay")) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+  function renderModal(){
+    var c = findComplaint(state.modalId);
+    if(!c) return;
+    var u = state.currentUser;
+    var isTeacher = u.role === "teacher";
+    var mine = c.filedBy.id === u.id;
+    var byLabel = c.anonymous ? "Anonymous" : c.filedBy.name;
+
+    var html = '';
+    html += '<div class="modal-head"><div><div class="id mono">'+c.id+' · Filed '+fmtDate(c.filedAt)+'</div><h3 id="modal-title" style="font-size:19px;">'+esc(c.subject)+'</h3></div>';
+    html += '<button class="modal-close" id="modal-close-btn"><svg class="icon" style="width:15px;height:15px"><use href="#ic-close"/></svg></button></div>';
+
+    html += '<div class="modal-body">';
+
+    html += '<div class="modal-section"><div class="meta-grid">';
+    html += metaItem("Category", c.category);
+    html += metaItem("Priority", '<span class="pill '+priorityPillClass(c.priority)+'">'+c.priority+'</span>', true);
+    html += metaItem("Status", '<span class="pill '+statusPillClass(c.status)+'">'+c.status+'</span>', true);
+    html += metaItem("Filed by", byLabel + (mine && !c.anonymous ? " (you)" : ""));
+    html += '</div></div>';
+
+    html += '<div class="modal-section"><h4>Description</h4><p class="modal-desc">'+esc(c.description)+'</p></div>';
+
+    html += '<div class="modal-section"><h4>Status timeline</h4><ul class="timeline">';
+    c.timeline.forEach(function(t,i){
+      var done = i < c.timeline.length-1;
+      html += '<li><span class="t-dot'+(done?" done":"")+'"></span><div><div class="t-status">'+t.status+'</div><div class="t-time">'+fmtDate(t.at)+'</div></div></li>';
+    });
+    html += '</ul></div>';
+
+    if(c.responses.length){
+      html += '<div class="modal-section"><h4>Responses</h4>';
+      c.responses.forEach(function(r){
+        html += '<div class="response-item"><div class="r-head"><span>'+esc(r.by)+'</span><span>'+fmtDate(r.at)+'</span></div><div class="r-text">'+esc(r.text)+'</div></div>';
+      });
+      html += '</div>';
+    }
+
+    if(isTeacher){
+      html += '<div class="modal-section"><h4>Manage this complaint</h4>';
+      html += '<div class="manage-row">';
+      html += '<div class="field"><label for="manage-status">Update status</label><select id="manage-status">';
+      ["Pending","In Review","Resolved","Rejected"].forEach(function(s){ html += '<option value="'+s+'"'+(c.status===s?" selected":"")+'>'+s+'</option>'; });
+      html += '</select></div>';
+      html += '<div class="field" style="flex:2;"><label for="manage-note">Add a response <span class="hint">visible to the person who filed this</span></label><textarea id="manage-note" placeholder="Let them know what\u2019s being done…"></textarea></div>';
+      html += '<button class="btn btn-accent btn-sm" id="manage-save">Save update</button>';
+      html += '</div></div>';
+    } else if(c.status !== "Resolved" && c.status !== "Rejected"){
+      html += '<div class="modal-section"><p style="font-size:12.5px; color:var(--slate);">This complaint is being handled by the Grievance Cell. You\u2019ll see updates here as they come in — no action needed from you right now.</p></div>';
+    }
+
+    html += '</div>'; // modal-body
+    $("#modal-body-wrap").innerHTML = html;
+    $("#modal-close-btn").addEventListener("click", closeModal);
+
+    var saveBtn = $("#manage-save");
+    if(saveBtn){
+      saveBtn.addEventListener("click", function(){
+        var newStatus = $("#manage-status").value;
+        var note = $("#manage-note").value.trim();
+        if(newStatus !== c.status){
+          c.status = newStatus;
+          c.timeline.push({status:newStatus, at:new Date().toISOString()});
+        }
+        if(note){
+          c.responses.push({by: state.currentUser.name, role:"teacher", text:note, at:new Date().toISOString()});
+        }
+        toast("Complaint "+c.id+" updated.");
+        renderModal();
+        renderNav();
+        renderContentOnly();
+      });
+    }
+  }
+  function metaItem(k,v,raw){
+    return '<div class="meta-item"><div class="k">'+k+'</div><div class="v">'+(raw?v:esc(v))+'</div></div>';
+  }
+
+  /* init: set default demo box for student on load */
+  demoId.textContent = USERS.student.id;
+})();
+</script>
+</body>
+</html>
